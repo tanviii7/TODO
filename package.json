@@ -1,0 +1,78 @@
+{
+  "name": "todo-task-tracker",
+  "version": "1.0.0",
+  "description": "TODO — your task tracker<3. Cozy offline cross-platform planner with Daily, Weekly, Monthly lists, calendar, history, and an interactive desktop sticky-note widget.",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && tsc -p tsconfig.electron.json && electron . --dev\"",
+    "build": "vite build && tsc -p tsconfig.electron.json",
+    "start": "npm run build && electron .",
+    "launch": "node scripts/launch.mjs",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1",
+    "test": "vitest run",
+    "package:win": "npm run build && electron-builder --win",
+    "package:mac": "npm run build && electron-builder --mac",
+    "package:linux": "npm run build && electron-builder --linux"
+  },
+  "keywords": [
+    "todo",
+    "planner",
+    "sticky-note",
+    "desktop-widget",
+    "offline"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/caveat": "^5.2.5",
+    "@fontsource/nunito": "^5.2.5",
+    "koffi": "^2.10.2",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.6",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.todo.tasktracker",
+    "productName": "TODO",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "Logo.png"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "Logo.ico",
+      "target": [
+        "portable",
+        "zip"
+      ]
+    },
+    "mac": {
+      "icon": "Logo.png",
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "icon": "Logo.png",
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}
